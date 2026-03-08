@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄金比・フィボナッチ螺旋 - Summary</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gradientMove {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #0d0d0d, #1a1a1a, #0d0d0d, #252525);
+            background-size: 400% 400%;
+            animation: gradientMove 8s ease infinite;
+            color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .diagram {
+            opacity: 0;
+            animation: fadeSlideIn 0.4s ease forwards;
+            animation-delay: 1.0s;
+            margin-bottom: 1rem;
+        }
+
+        .diagram svg {
+            max-width: 220px;
+            height: auto;
+        }
+
+        .description {
+            opacity: 0;
+            animation: fadeSlideIn 0.4s ease forwards;
+            animation-delay: 1.0s;
+            font-size: 1.1rem;
+            color: #d0d0d0;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .prompt-section {
+            background: rgba(255, 215, 0, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: left;
+            opacity: 0;
+            animation: fadeSlideIn 0.4s ease forwards;
+            animation-delay: 2.0s;
+        }
+
+        .prompt-section h2 {
+            font-size: 1rem;
+            color: #ffd700;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .prompt-section ul {
+            list-style: none;
+        }
+
+        .prompt-section li {
+            opacity: 0;
+            animation: fadeSlideIn 0.4s ease forwards;
+            padding: 0.6rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.95rem;
+            color: #e0e0e0;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        .prompt-section li:last-child {
+            border-bottom: none;
+        }
+
+        .prompt-section li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #ff8c00;
+        }
+
+        .prompt-section li:nth-child(1) {
+            animation-delay: 3.0s;
+        }
+
+        .prompt-section li:nth-child(2) {
+            animation-delay: 4.0s;
+        }
+
+        .prompt-section li:nth-child(3) {
+            animation-delay: 5.0s;
+        }
+
+        @media (max-height: 700px) {
+            h1 {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .diagram svg {
+                max-width: 180px;
+            }
+
+            .description {
+                font-size: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .prompt-section {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>黄金比・フィボナッチ螺旋</h1>
+
+        <div class="diagram">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <!-- Fibonacci squares -->
+                <rect x="100" y="100" width="50" height="50" fill="none" stroke="#ffd700" stroke-width="0.5" opacity="0.4"/>
+                <rect x="50" y="100" width="50" height="50" fill="none" stroke="#ffd700" stroke-width="0.5" opacity="0.4"/>
+                <rect x="50" y="50" width="50" height="50" fill="none" stroke="#ffd700" stroke-width="0.5" opacity="0.4"/>
+                <rect x="100" y="50" width="50" height="50" fill="none" stroke="#ffd700" stroke-width="0.5" opacity="0.4"/>
+                <rect x="50" y="20" width="100" height="30" fill="none" stroke="#ffd700" stroke-width="0.5" opacity="0.3"/>
+                <rect x="10" y="20" width="40" height="130" fill="none" stroke="#ffd700" stroke-width="0.5" opacity="0.2"/>
+
+                <!-- Golden spiral -->
+                <path d="M 100 150
+                         A 50 50 0 0 1 150 100
+                         A 50 50 0 0 1 100 50
+                         A 50 50 0 0 1 50 100
+                         A 25 25 0 0 1 75 125
+                         A 25 25 0 0 1 100 100
+                         A 13 13 0 0 1 87 87"
+                      fill="none"
+                      stroke="url(#spiralGradient)"
+                      stroke-width="2.5"
+                      stroke-linecap="round"/>
+
+                <!-- Gradient definition -->
+                <defs>
+                    <linearGradient id="spiralGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffd700"/>
+                        <stop offset="50%" stop-color="#ffaa00"/>
+                        <stop offset="100%" stop-color="#ff8c00"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Phi symbol -->
+                <text x="165" y="185" font-family="Georgia" font-size="18" fill="#ff8c00">φ</text>
+            </svg>
+        </div>
+
+        <p class="description">
+            フィボナッチ数列が描き出す美しい螺旋と<br>
+            黄金比 φ = 1.618... の関係を可視化
+        </p>
+
+        <div class="prompt-section">
+            <h2>プロンプト(要約)</h2>
+            <ul>
+                <li>フィボナッチ数列を四角形で螺旋状に配置し、内接する円弧で黄金螺旋を描画</li>
+                <li>項数・速度を調整可能にし、隣接項の比率がφに収束する様子をグラフで表示</li>
+                <li>オウムガイ・ひまわり・銀河の画像を螺旋にオーバーレイ表示</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄金比・フィボナッチ螺旋</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>黄金比・フィボナッチ螺旋</h1>
+            <p class="phi-display">φ = <span id="phi-value">1.6180339887...</span></p>
+        </header>
+
+        <main>
+            <div class="visualization-area">
+                <div class="canvas-container">
+                    <canvas id="mainCanvas"></canvas>
+                    <div class="nature-overlay" id="natureOverlay">
+                        <img id="natureImage" src="" alt="Nature example">
+                    </div>
+                </div>
+            </div>
+
+            <div class="ratio-display" id="ratioDisplay">
+                <div class="ratio-item">
+                    <span class="ratio-label">F<sub id="ratio-n1">2</sub>/F<sub id="ratio-n2">1</sub></span>
+                    <span class="ratio-value" id="ratio-value">1.000</span>
+                </div>
+                <div class="ratio-arrow">→</div>
+                <div class="ratio-item phi-target">
+                    <span class="ratio-label">φ</span>
+                    <span class="ratio-value">1.618...</span>
+                </div>
+            </div>
+
+            <div class="convergence-section">
+                <h3>φ への収束</h3>
+                <canvas id="graphCanvas"></canvas>
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label for="termSlider">項数: <span id="termValue">10</span></label>
+                    <input type="range" id="termSlider" min="5" max="20" value="10">
+                </div>
+                <div class="control-group">
+                    <label for="speedSlider">速度: <span id="speedValue">1.0</span>x</label>
+                    <input type="range" id="speedSlider" min="0.5" max="3" step="0.1" value="1">
+                </div>
+                <div class="button-group">
+                    <button id="drawBtn" class="btn primary">▶ 描画</button>
+                    <button id="resetBtn" class="btn">↺ リセット</button>
+                </div>
+            </div>
+
+            <div class="nature-controls">
+                <h3>自然界の例</h3>
+                <div class="nature-buttons">
+                    <button class="nature-btn" data-image="nautilus">オウムガイ</button>
+                    <button class="nature-btn" data-image="sunflower">ひまわり</button>
+                    <button class="nature-btn" data-image="galaxy">銀河</button>
+                    <button class="nature-btn active" data-image="none">なし</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
